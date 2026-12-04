@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Cup 2026 Fan Interest | Mirna Neves</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#191919;background:#fafafa}
+ main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+ h1{font-size:30px;margin:0 0 6px} h2{font-size:20px;margin:0 0 4px}
+ .sub,.note{color:#666666} .sub{font-size:16px;line-height:1.5;margin:0 0 24px} .note{font-size:13px;line-height:1.5;margin:8px 0 0}
+ .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+ .tile,.card{background:#fff;border:1px solid #e6e6e6;border-radius:10px}
+ .tile{padding:16px 18px} .tile .v{font-size:30px;font-weight:650} .tile .l{color:#666666;font-size:14px;margin-top:4px;line-height:1.35}
+ .card{padding:20px;margin-bottom:20px} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+ table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e6e6e6} th{color:#666666} td{font-variant-numeric:tabular-nums}
+ .verdict{font-size:17px;line-height:1.5;margin:0} footer{color:#666666;font-size:13px} a{color:#257de0}
+</style></head><body><main>
+<h1>Did the 2026 World Cup create lasting soccer fans?</h1>
+<p class="sub">Fan interest in all 30 MLS clubs, the league and the host national teams, measured with daily Wikipedia
+pageviews from Jan 2023 to Nov 2026. Clubs in World Cup host markets are compared with clubs in non-host markets,
+after adjusting for the overall trend on NFL, NBA, MLB and NHL pages.</p>
+
+<div class="tiles">
+ <div class="tile"><div class="v">+25%</div><div class="l">typical (median) club's rise in interest after the tournament vs before</div></div>
+ <div class="tile"><div class="v">+23%</div><div class="l">average bump, host-market clubs (excluding LAFC &amp; Vancouver)</div></div>
+ <div class="tile"><div class="v">+29%</div><div class="l">average bump, non-host-market clubs</div></div>
+ <div class="tile"><div class="v">p = 0.59</div><div class="l">permutation test: host vs non-host difference (robust version)</div></div>
+ <div class="tile"><div class="v">-2%</div><div class="l">the league's own MLS page, Aug-Nov 2026 vs 2025, beyond the other-leagues trend</div></div>
+</div>
+
+<div class="card"><p class="verdict"><b>Answer:</b> No host-city effect. After removing two clubs distorted by 2025 star signings (LAFC, Vancouver), host and non-host clubs gained about the same (+23% vs +29%, p = 0.59). Interest rose across the league instead: the typical club was up +25% after the tournament compared with before it.
+ 73% of host-market clubs and 93% of non-host clubs grew faster after the tournament than before it.
+ The median club bump was +21% in host markets and +27% in non-host markets.</p></div>
+
+<div class="card"><h2>Robustness checks</h2>
+<p class="note">LAFC and Vancouver announced Son Heung-min and Thomas Müller on 6 Aug 2025, which inflated their Aug-Nov 2025
+baseline. Inter Miami carries the Messi effect. Removing them tests whether a few star-driven clubs explain the result.
+A negative gap means host-market clubs gained less than non-host clubs.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Test</th>
+      <th>Host clubs</th>
+      <th>Non-host clubs</th>
+      <th>Host avg bump %</th>
+      <th>Non-host avg bump %</th>
+      <th>Gap (log-points)</th>
+      <th>p-value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All clubs (main test)</td>
+      <td>15</td>
+      <td>14</td>
+      <td>+10%</td>
+      <td>+29%</td>
+      <td>-15.9</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <td>Without Inter Miami</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>-16.5</td>
+      <td>0.16</td>
+    </tr>
+    <tr>
+      <td>Without LAFC and Vancouver</td>
+      <td>13</td>
+      <td>14</td>
+      <td>+23%</td>
+      <td>+29%</td>
+      <td>-4.5</td>
+      <td>0.59</td>
+    </tr>
+    <tr>
+      <td>Without LAFC, Vancouver and Inter Miami</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>-4.2</td>
+      <td>0.63</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="card"><h2>League and national-team interest</h2>
+<p class="note">Monthly pageviews, each series indexed to its own 2025 average. The dotted line is the average of the other four leagues.</p>
+<div style="height:380px; width:100%;">                            <div id="aaed68f6-c505-4406-9c53-543024f3fb40" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("aaed68f6-c505-4406-9c53-543024f3fb40")) {                    Plotly.newPlot(                        "aaed68f6-c505-4406-9c53-543024f3fb40",                        [{"hovertemplate":"\u003cb\u003eMLS\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2},"mode":"lines","name":"MLS","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"tg02ctnDWkCXJHGnF7RhQMSiS77yrWNAqvmsT13sYkD391oeZ4VjQKgKX5Zar11A4AjQQeSSYUCkDk4T9iZWQKFGjS5FHlpApZGZWoRRZUDlwZL9yvBcQPZAmkp6NFhAskDK\u002fgCoVUBFx39CiqxYQB0bb86sBVlA8ELjLE0iVUAiDEurQ3lXQEgWcOumV1hAySB8oGSWV0BQAqOwzgtYQFyugJYl5FRARo\u002f\u002f0+oTXUA0rffYPeRfQKFpEZgONF5ACReoBMgHUkB4q23d\u002fIdSQAGA4ojsrFNAnSo+icaqU0BWWpeUGjFWQPurcksm0GVApQXShMAMcUBeLpWEM4tXQPD9oWsEklFA01rlc9WtUEDQE\u002f4XxJNRQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eUSMNT\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2},"mode":"lines","name":"USMNT","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"oouKwRiKV0B1fx2e4LpTQHZjZCvWl2NAwyLv3a+ZUUAnF9HiOlhWQFWeOVNExnFAXAmIWV8VcECf\u002foErV0xYQGsDDGsla1pAr3WUrtAPWUBUM7v7EjpWQLH6ULIJEk1AyoJ0HuXAVEB4HnssiPZOQN9O5\u002fMos19AcAjzJzDcTEDvvcQuO+9RQLTm49GHKmhARr2ttoX4YECmRlUuhdlQQOBF57AHI1hAE7K6ALQEV0AKuG1hjuVbQFoeIEJwhllAtMzfaLItUkAYtejOOZ9RQOiUBe0hGl5AG6O2z2RmW0D+FSq0Vm5qQLzFEIDKVpJAScqqpzbciUCIZQ4FgiFQQBoGZ6Ll3lRAVXd2IUAPU0CitKMDO1RfQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eCanada men's team\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#00b894","width":2},"mode":"lines","name":"Canada men's team","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"Dfc2rvUPUkDoOSZNrWxQQJ+8KNloel9Ac01sdDAOUUATgHzu9R1aQHNIhiogpXhAqKs4LDgzgUDAtcx0hZ1RQCFzn2wys1ZAmAu1U34AVUDfR9Tje1dWQPGW9eBm1UlAfH9kQ6PvTUBz7l0MKztQQE87stUIW2JAzDkrZilUS0BGqKEGNGlPQOwWEH\u002fei2lANp1t0ZpCUkATh58CutRQQH8mp9UKJV5AvqIHbOfVWECwK7ckxr1fQBSjkbd40F1ACTfeGIMKWECKx5ZjbXVRQPeeT27krF9AAhvtaBD9YEA1K5pg96doQNSxTsztaJlAAzL5074vfEBlX2JyWzJTQIS4GcIr51RAwsugYS4hUUB+PBVeBQhRQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eOther leagues\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"mode":"lines","name":"Other leagues (avg)","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"h8G5BaLeZkARdQ6XBtRhQNLbMLYAumBA\u002fBFnYnuYZEDsGMyBWUFhQIoLChEAMF5APLQM18IPU0C89mp1iFRSQECSFxb7TFdA+fVhLpkVYUBYOA4TTVpYQOUsIii2zVdAe4\u002fNr9xBXECoBSL7ghFeQMxxT3VbVVhA9aOscdcaWkDDZ+oPfnpdQFI0n+ZnkldAv1AaHCUEUkCNz\u002fU7awRSQHQLf9hKNVdAl67BMRYzYECcbaHz1HdYQH7C1u+qE1ZAjB\u002fTn6YaW0BiibtSOLVYQGZ5Y41jWVRATmi9Tnw8V0A3J3lNSqtYQJUP0N5xUVhAXSh4btPJUEByoPThYwlPQCA2vtrvp1FA5sofvzmPVUAPI7zMgfxOQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"#efefef","layer":"below","line":{"width":0},"type":"rect","x0":"2026-06-11","x1":"2026-07-19","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"color":"#666666","size":12},"showarrow":false,"text":"World Cup","x":"2026-06-11","xanchor":"left","xshift":4,"y":1,"yref":"paper"}],"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.15,"x":0},"height":380,"showlegend":true,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Pageviews index (2025 avg = 100)"}}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+
+<div class="grid2">
+ <div class="card"><h2>Host vs non-host market clubs</h2>
+ <p class="note">Median club index. San Diego FC is excluded (its first season was 2025).</p><div style="height:380px; width:100%;">                            <div id="139a11f1-1c83-484c-bb53-07314ba29c92" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("139a11f1-1c83-484c-bb53-07314ba29c92")) {                    Plotly.newPlot(                        "139a11f1-1c83-484c-bb53-07314ba29c92",                        [{"hovertemplate":"\u003cb\u003eHost market\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2},"mode":"lines","name":"Host market clubs","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"PqN0sYR8W0CMn5XWJE5gQFkKVu2VSGBALi+fRBiCXUA2Zt1Lxt1gQG+qC6YK4F1A8qoXCXG5XkC4Qn74IitWQDR0SlVQm1dAdWsEQNMXWUCAzstp8qlUQDrSFjBuB1dAxgGupmkBWUBiyT4wzAtbQLsXCO0ZBFxArYRfcRlUV0A6IZw0vlNZQKemnVmb3llArbcS3B1aWEBcC6NQUdVZQFbQmbGfRVVAhwdESWJLVUBHEg9utd1UQF0vhZEzOFVAPmrDcn\u002fsU0Anhwf2e7xUQDJEHxYs9FVAPXesNXURVUCwseRYClBYQOE7Y\u002f7dD2ZAbye\u002fkHBGakBvHNE2V29bQF61dRFHAlNAIWtP0K9YUUDRR63nr85LQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eNon-host market\u003c\u002fb\u003e\u003cbr\u003e%{x|%b %Y}: %{y:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2},"mode":"lines","name":"Non-host market clubs","x":["2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-11-01T00:00:00"],"y":{"dtype":"f8","bdata":"7nSyOtT5XECvnsnhiglhQAwB9lN0lGJA8Ezo\u002fIUVXUAfDV686JJgQHxYLOLkmV1AFOPeZpIGYEBl0Z71IjpVQAhDiNYQrVZAnF0lfYlrWEDEJptvMHdTQKRwVlpHzFNAQZsvoqKsWUAwl04l52NbQE7L5LCB0llAKHd4Db3yVkDMWu+rk\u002fpYQOUR2mpQSVlAqsrTRpI5WUCcQkqeEDpbQHX9CJ13r1RA1O51uts5VkCApj6jKSZXQOTq7w+\u002fIlRATqEY4GijU0AE5eiaRC1VQMv\u002f+b0ullVAyNSxTt68V0DT4xqMXdxYQOmHMopueWFAFoTON9a6ZUDOR6+uORtdQMqLIR+NxVRA0iLquMi9UUDIt9AUNXpSQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"#efefef","layer":"below","line":{"width":0},"type":"rect","x0":"2026-06-11","x1":"2026-07-19","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"color":"#666666","size":12},"showarrow":false,"text":"World Cup","x":"2026-06-11","xanchor":"left","xshift":4,"y":1,"yref":"paper"}],"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.15,"x":0},"height":380,"showlegend":true,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Median club index (2025 avg = 100)"}}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+ <div class="card"><h2>The World Cup bump, club by club</h2>
+ <p class="note">Growth after the tournament minus growth before it, both year-over-year and trend-adjusted.</p><div style="height:640px; width:100%;">                            <div id="84272bc3-a9fd-45f6-bc87-dcd74b11c49f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("84272bc3-a9fd-45f6-bc87-dcd74b11c49f")) {                    Plotly.newPlot(                        "84272bc3-a9fd-45f6-bc87-dcd74b11c49f",                        [{"customdata":{"dtype":"f8","bdata":"Xh8DDjUqAkBY3A1Ul39IwHSfFPYCkSlAflP1ZD8hQ8Ag+2BZSGArQPxmezGVOvu\u002ftR52158qJMBAgqNijf4swHwhVE8IFCNAZJZZFG4iKEBwJRjuQTwYQA29+AfiECVAG4lJOMXWFcDb+o0Fa4ApQNKuIpRPvCRAgJkPO3z+QEDYPCURSuUrQEA9ram9TkZA5b0pHRlOOUCv5QKVRGBQQDQbwUzUJRTAJpE67VIvOkCBDRU\u002f3oc2wAkEI2Bb4B9AbCDMFqyaOMDajE2pVbwcQPyHTCVVDRnAAT9DHGMsR0A+7g91DNcqwAwgem5dvkZA","shape":"15, 2"},"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eBump: %{x:+.0f}%\u003cbr\u003eBefore: %{customdata[0]:+.0f}% YoY\u003cbr\u003eAfter: %{customdata[1]:+.0f}% YoY\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","line":{"color":"white","width":2},"size":11},"mode":"markers","name":"Host market","x":{"dtype":"f8","bdata":"xFLQ34gQScBwqqvL+KBGwEag0HXmEivAPPr2NbaiE8Dqn6UztHYCQBRy35HH3xBApAKL1CBDM0DyVgwuyWY1QGkXVSfa6TpAFQr2Fl4KQEC49k4NXXBAQM17IPBjr0NA1zDGirAURUAoK0AF\u002fQ9MQI+DT7ptAlFA"},"y":["LAFC","Vancouver Whitecaps","Toronto FC","Seattle Sounders","New York City FC","Philadelphia Union","Inter Miami","New York Red Bulls","New England Revolution","San Jose Earthquakes","FC Dallas","LA Galaxy","Atlanta United","Houston Dynamo","Sporting Kansas City"],"type":"scatter"},{"customdata":{"dtype":"f8","bdata":"6TnSbhTLRkAa\u002fhR1w3EZQKBsgr7t4CHAkGYf\u002fb116D9SYxH+R75DQCqKgWk+dU1ALnF0cef18L+UPcuPfCIwQMbUUmcRIiFAmSl1Pk7PQEAAmJSVBIaCv1zg0HbrczdAt2Gjrgu3N0At3k5\u002fa3xLQKpqkMtdjBjAOmRLv\u002fsONEBHaaDK7sQHwAsjt\u002fViWDlA6+unQZRIREAsc\u002f\u002fwfn1UQIzjEOvdtTvAHsgdR7zRAkAN3xUVwu8YwANDPUq09ElAmIuqfmExLkB6AMCbH\u002fdYQOkJ\u002f0spZyfAFLuf4zCsUUA=","shape":"14, 2"},"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eBump: %{x:+.0f}%\u003cbr\u003eBefore: %{customdata[0]:+.0f}% YoY\u003cbr\u003eAfter: %{customdata[1]:+.0f}% YoY\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":11},"mode":"markers","name":"Non-host market","x":{"dtype":"f8","bdata":"GoQO52vxOsBPrA2mBFAlQHCD7RDD2ytAVIF+RwRhMUCZbxIfghM3QM37s0zHdjdAmLF5quxDOUBoWm16iug7QDqhOU76Lj1A461Ky6ByPUAJwEHgF8tEQB6OgWaCAU9AuSX9RWVpUkDB9Raz4lNXQA=="},"y":["Minnesota United","FC Cincinnati","Orlando City","D.C. United","Real Salt Lake","Columbus Crew","Colorado Rapids","Austin FC","Portland Timbers","Nashville SC","Charlotte FC","CF Montréal","Chicago Fire","St. Louis City"],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#666666","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.15,"x":0},"height":640,"showlegend":true,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Change in YoY growth, after vs before the World Cup (trend-adjusted)"},"ticksuffix":"%"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","categoryorder":"array","categoryarray":["LAFC","Vancouver Whitecaps","Minnesota United","Toronto FC","Seattle Sounders","New York City FC","Philadelphia Union","FC Cincinnati","Orlando City","D.C. United","Inter Miami","New York Red Bulls","Real Salt Lake","Columbus Crew","Colorado Rapids","New England Revolution","Austin FC","Portland Timbers","Nashville SC","San Jose Earthquakes","FC Dallas","LA Galaxy","Charlotte FC","Atlanta United","Houston Dynamo","CF Montréal","Sporting Kansas City","Chicago Fire","St. Louis City"]}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+
+<div class="card"><h2>Club detail</h2>
+<p class="note">Before = Feb-May 2026 vs 2025. After = Aug-Nov 2026 vs 2025. Both adjusted for the other-leagues trend.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Club</th>
+      <th>Group</th>
+      <th>Before</th>
+      <th>After</th>
+      <th>Bump</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>St. Louis City</td>
+      <td>Non-host market</td>
+      <td>-12%</td>
+      <td>71%</td>
+      <td>93%</td>
+    </tr>
+    <tr>
+      <td>Chicago Fire</td>
+      <td>Non-host market</td>
+      <td>15%</td>
+      <td>100%</td>
+      <td>74%</td>
+    </tr>
+    <tr>
+      <td>Sporting Kansas City</td>
+      <td>Host market</td>
+      <td>-13%</td>
+      <td>45%</td>
+      <td>68%</td>
+    </tr>
+    <tr>
+      <td>CF Montréal</td>
+      <td>Non-host market</td>
+      <td>-6%</td>
+      <td>52%</td>
+      <td>62%</td>
+    </tr>
+    <tr>
+      <td>Houston Dynamo</td>
+      <td>Host market</td>
+      <td>-6%</td>
+      <td>46%</td>
+      <td>56%</td>
+    </tr>
+    <tr>
+      <td>Atlanta United</td>
+      <td>Host market</td>
+      <td>-25%</td>
+      <td>7%</td>
+      <td>42%</td>
+    </tr>
+    <tr>
+      <td>Charlotte FC</td>
+      <td>Non-host market</td>
+      <td>-28%</td>
+      <td>2%</td>
+      <td>42%</td>
+    </tr>
+    <tr>
+      <td>LA Galaxy</td>
+      <td>Host market</td>
+      <td>-23%</td>
+      <td>8%</td>
+      <td>39%</td>
+    </tr>
+    <tr>
+      <td>FC Dallas</td>
+      <td>Host market</td>
+      <td>-5%</td>
+      <td>26%</td>
+      <td>33%</td>
+    </tr>
+    <tr>
+      <td>San Jose Earthquakes</td>
+      <td>Host market</td>
+      <td>25%</td>
+      <td>66%</td>
+      <td>32%</td>
+    </tr>
+    <tr>
+      <td>Nashville SC</td>
+      <td>Non-host market</td>
+      <td>41%</td>
+      <td>82%</td>
+      <td>29%</td>
+    </tr>
+    <tr>
+      <td>Portland Timbers</td>
+      <td>Non-host market</td>
+      <td>-3%</td>
+      <td>25%</td>
+      <td>29%</td>
+    </tr>
+    <tr>
+      <td>Austin FC</td>
+      <td>Non-host market</td>
+      <td>-6%</td>
+      <td>20%</td>
+      <td>28%</td>
+    </tr>
+    <tr>
+      <td>New England Revolution</td>
+      <td>Host market</td>
+      <td>14%</td>
+      <td>45%</td>
+      <td>27%</td>
+    </tr>
+    <tr>
+      <td>Colorado Rapids</td>
+      <td>Non-host market</td>
+      <td>24%</td>
+      <td>55%</td>
+      <td>25%</td>
+    </tr>
+    <tr>
+      <td>Columbus Crew</td>
+      <td>Non-host market</td>
+      <td>0%</td>
+      <td>23%</td>
+      <td>23%</td>
+    </tr>
+    <tr>
+      <td>Real Salt Lake</td>
+      <td>Non-host market</td>
+      <td>9%</td>
+      <td>34%</td>
+      <td>23%</td>
+    </tr>
+    <tr>
+      <td>New York Red Bulls</td>
+      <td>Host market</td>
+      <td>10%</td>
+      <td>34%</td>
+      <td>21%</td>
+    </tr>
+    <tr>
+      <td>Inter Miami</td>
+      <td>Host market</td>
+      <td>-5%</td>
+      <td>13%</td>
+      <td>19%</td>
+    </tr>
+    <tr>
+      <td>D.C. United</td>
+      <td>Non-host market</td>
+      <td>-1%</td>
+      <td>16%</td>
+      <td>17%</td>
+    </tr>
+    <tr>
+      <td>Orlando City</td>
+      <td>Non-host market</td>
+      <td>39%</td>
+      <td>59%</td>
+      <td>14%</td>
+    </tr>
+    <tr>
+      <td>FC Cincinnati</td>
+      <td>Non-host market</td>
+      <td>-9%</td>
+      <td>1%</td>
+      <td>11%</td>
+    </tr>
+    <tr>
+      <td>Philadelphia Union</td>
+      <td>Host market</td>
+      <td>6%</td>
+      <td>11%</td>
+      <td>4%</td>
+    </tr>
+    <tr>
+      <td>New York City FC</td>
+      <td>Host market</td>
+      <td>10%</td>
+      <td>12%</td>
+      <td>2%</td>
+    </tr>
+    <tr>
+      <td>Seattle Sounders</td>
+      <td>Host market</td>
+      <td>-10%</td>
+      <td>-14%</td>
+      <td>-5%</td>
+    </tr>
+    <tr>
+      <td>Toronto FC</td>
+      <td>Host market</td>
+      <td>14%</td>
+      <td>-2%</td>
+      <td>-14%</td>
+    </tr>
+    <tr>
+      <td>Minnesota United</td>
+      <td>Non-host market</td>
+      <td>46%</td>
+      <td>6%</td>
+      <td>-27%</td>
+    </tr>
+    <tr>
+      <td>Vancouver Whitecaps</td>
+      <td>Host market</td>
+      <td>13%</td>
+      <td>-38%</td>
+      <td>-45%</td>
+    </tr>
+    <tr>
+      <td>LAFC</td>
+      <td>Host market</td>
+      <td>2%</td>
+      <td>-49%</td>
+      <td>-50%</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="card"><h2>Method &amp; limitations</h2><p class="note">
+<b>Data:</b> Wikimedia Pageviews API, English Wikipedia, all devices, human traffic only; redirects resolved to current titles.
+<b>Design:</b> difference-in-differences on log growth; trend adjustment uses NFL/NBA/MLB/NHL pages; significance from a
+10,000-shuffle permutation test of host labels. <b>Limitations:</b> pageviews measure curiosity, not ticket sales or loyalty;
+English Wikipedia under-represents Spanish- and French-speaking fans; playoff runs and star signings move individual clubs;
+overall Wikipedia traffic is shifting as search engines show AI answers, which the control adjustment only partly removes.
+<b>What the design can and cannot show:</b> comparing host with non-host markets isolates the local effect of hosting.
+The league-wide rise cannot be attributed to the World Cup alone, because other things changed in 2026 for every club,
+including how MLS matches are broadcast.
+</p></div>
+<footer>Built by Mirna Neves · <a href="https://www.mirnaneves.com">mirnaneves.com</a> ·
+Data: Wikimedia Foundation (CC0). Independent analysis.</footer>
+</main></body></html>
